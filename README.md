@@ -1,43 +1,40 @@
-# 📝 PersonelNotes
+# PersonelNotes
 
-Node-RED ve MongoDB ile hazırlanmış, çok kullanıcılı bir not uygulamasının REST API'si. Android istemcisi: [PersonelNoteKotlin](https://github.com/UmutGuvenUslu/PersonelNoteKotlin).
+The REST API of a multi-user notes app, built with Node-RED and MongoDB. Android client: [PersonelNoteKotlin](https://github.com/UmutGuvenUslu/PersonelNoteKotlin).
 
-![Node-RED](https://img.shields.io/badge/Node--RED-8F0000?logo=nodered&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white)
+## Features
 
-## Özellikler
-
-- Kayıt ve giriş; bcrypt ile parola hash'leme, JWT ile oturum
-- Not, kategori ve kullanıcı işlemleri
-- Yönetici olmayan kullanıcı yalnızca kendi notlarına erişir
-- Mobil istemci için toplu eşitleme uçları
+- Sign-up and sign-in, with bcrypt password hashing and JWT sessions
+- Note, category and user operations
+- Users without the admin role only see their own notes
+- Bulk sync endpoints for the mobile client
 
 ## API
 
-| Uçlar | Erişim |
+| Endpoints | Access |
 | :--- | :--- |
-| `POST /kayitol`, `POST /login` | Herkese açık |
-| `GET /panel` | Herkese açık |
-| `GET /notes`, `POST /note`, `PUT /note/:id`, `DELETE /note/:id` | Giriş yapmış kullanıcı |
-| `GET /notsayisi`, `POST /notes/sync` | Giriş yapmış kullanıcı |
-| `GET /kategori`, `POST /kategori/sync` | Giriş yapmış kullanıcı |
-| `POST /kategoriEkle`, `PUT /kategoriDuzenle/:id`, `DELETE /kategori/:id` | Yönetici |
-| `GET /user`, `POST /userEkle`, `PUT /userDuzenle/:id`, `DELETE /user/:id`, `POST /user/sync` | Yönetici |
+| `POST /kayitol`, `POST /login` | Public |
+| `GET /panel` | Public |
+| `GET /notes`, `POST /note`, `PUT /note/:id`, `DELETE /note/:id` | Signed-in user |
+| `GET /notsayisi`, `POST /notes/sync` | Signed-in user |
+| `GET /kategori`, `POST /kategori/sync` | Signed-in user |
+| `POST /kategoriEkle`, `PUT /kategoriDuzenle/:id`, `DELETE /kategori/:id` | Admin |
+| `GET /user`, `POST /userEkle`, `PUT /userDuzenle/:id`, `DELETE /user/:id`, `POST /user/sync` | Admin |
 
-Korumalı uçlar `Authorization: Bearer <token>` başlığı ister.
+Protected endpoints need an `Authorization: Bearer <token>` header.
 
-## Kurulum
+## Getting started
 
-Node.js, [Node-RED](https://nodered.org/docs/getting-started/local) ve MongoDB (`localhost:27017`) gerekir.
+You need Node.js, [Node-RED](https://nodered.org/docs/getting-started/local) and MongoDB (`localhost:27017`).
 
-1. Node-RED kullanıcı klasöründe (`~/.node-red`) gerekli paketleri kurun:
+1. Install the required packages in the Node-RED user folder (`~/.node-red`):
 
    ```bash
    cd ~/.node-red
    npm install node-red-contrib-mongodb4 bcryptjs jsonwebtoken
    ```
 
-2. `~/.node-red/settings.js` dosyasında akışların kullandığı genel değerleri tanımlayın:
+2. Define the global values used by the flows in `~/.node-red/settings.js`:
 
    ```js
    functionGlobalContext: {
@@ -47,10 +44,10 @@ Node.js, [Node-RED](https://nodered.org/docs/getting-started/local) ve MongoDB (
    }
    ```
 
-3. `JWT_SECRET` ortam değişkenine uzun ve rastgele bir değer verip `node-red` komutunu çalıştırın.
-4. `http://localhost:1880` adresinde menüden **Import** ile `flows.json` dosyasını içe aktarın.
-5. MongoDB bağlantı düğümünü kendi bilgilerinizle düzenleyip **Deploy** düğmesine basın. Varsayılan veritabanı adı `PersonalNotes`'tur.
+3. Set the `JWT_SECRET` environment variable to a long random value and run `node-red`.
+4. Open `http://localhost:1880` and import `flows.json` with **Import** in the menu.
+5. Edit the MongoDB connection node with your own details and click **Deploy**. The default database name is `PersonalNotes`.
 
-## Akışlar
+## Flows
 
-`flows.json` içinde beş sekme bulunur: `Panel`, `NoteService`, `KategoriService`, `UserService` ve `AuthService`.
+`flows.json` has five tabs: `Panel`, `NoteService`, `KategoriService`, `UserService` and `AuthService`.
