@@ -51,3 +51,7 @@ You need Node.js, [Node-RED](https://nodered.org/docs/getting-started/local) and
 ## Flows
 
 `flows.json` has five tabs: `Panel`, `NoteService`, `KategoriService`, `UserService` and `AuthService`.
+
+## License
+
+The source code is available under the [MIT License](LICENSE).
